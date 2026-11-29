@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-charcoal: #111318;
+  --color-lime: #196F91;
+  --color-offwhite: #f5f5f0;
+  --color-violet: #8b5cf6;
+
+  --color-charcoal-soft: #1a1d24;
+  --color-charcoal-elevated: #232730;
+  --color-line: rgb(245 245 240 / 0.12);
+  --color-line-dark: rgb(17 19 24 / 0.14);
+  --color-muted: rgb(245 245 240 / 0.64);
+  --color-muted-dark: rgb(17 19 24 / 0.66);
+
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+:root {
+  --background: #111318;
+  --foreground: #f5f5f0;
+  --container-max: 1440px;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --section-space: clamp(5rem, 12vw, 11rem);
+}
+
+html {
+  background: var(--background);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: clip;
+  margin: 0;
+  font-family: var(--font-manrope), sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.heading {
+  font-family: var(--font-playfair-display), serif;
+}
+
+/*h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}*/
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-charcoal);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.container-acm {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section-space {
+  padding-block: var(--section-space);
+}
+
+.theme-light {
+  background: var(--color-offwhite);
+  color: var(--color-charcoal);
+}
+
+.text-display {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(3rem, 11vw, 11rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+.text-display-md {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 6.5vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.text-eyebrow {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px currentColor;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================
+   PHASE 2 ADDITIONS
+   ========================================================== */
+
+/* Ukuran headline hero (sedikit lebih kecil agar 3 baris muat di mobile) */
+.text-display-hero {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 10.5vw, 10rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+/* Elemen yang akan dianimasikan masuk oleh GSAP */
+.reveal-init {
+  opacity: 0;
+}
+@media (scripting: none) {
+  .reveal-init {
+    opacity: 1;
+  }
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+  will-change: transform;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* ==========================================================
+   PHASE 3 ADDITIONS
+   ========================================================== */
+
+/* Sembunyikan kursor bawaan hanya saat custom cursor aktif */
+html.has-custom-cursor,
+html.has-custom-cursor a,
+html.has-custom-cursor button,
+html.has-custom-cursor [data-cursor] {
+  cursor: none;
+}
+
+/* ==========================================================
+   PHASE 4B ADDITIONS
+   ========================================================== */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-fade-up {
+  animation: fade-up 0.7s var(--ease-out-expo) both;
+}
+
+/* ==========================================================
+   PHASE 6A: kontras teks violet pada latar terang
+   #8b5cf6 di atas off-white hanya sekitar 3,9:1 (batas 4,5:1).
+   Versi lebih gelap dipakai khusus di section .theme-light.
+   ========================================================== */
+.theme-light .text-violet {
+  color: #6d3fd4;
+}
